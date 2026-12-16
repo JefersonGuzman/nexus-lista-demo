@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Tareas</title>
+<style>body{max-width:680px;margin:60px auto;font:18px system-ui;color:#163240}select,li{padding:12px}li{background:#daf5ed;margin:8px}</style>
+<h1>Lista de tareas</h1><label>Estado <select><option>Pendiente</option><option>Hecha</option></select></label><ul></ul>
+<script>
+const select=document.querySelector('select')
+async function render(){
+ const response=await fetch('/api/filtro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({estado:select.value})})
+ document.querySelector('ul').replaceChildren(...(await response.json()).map(item=>{const li=document.createElement('li');li.textContent='Tarea '+item.id+' · '+item.estado;return li}))
+}
+select.onchange=render
+render()
+</script></html>
